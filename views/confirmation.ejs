@@ -1,0 +1,15 @@
+<%- include('partials_header', { title }) %>
+  <h1>Payment Successful ✅</h1>
+  <div class="card">
+    <p><strong>PNR:</strong> <%= booking.id %></p>
+    <p><strong>Passenger:</strong> <%= booking.passenger_name %> (<%= booking.email %>)</p>
+    <p><strong>Train:</strong> <%= booking.number %> — <%= booking.name %></p>
+    <p><strong>Route:</strong> <%= booking.origin %> → <%= booking.destination %></p>
+    <p><strong>Date:</strong> <%= booking.travel_date %></p>
+    <p><strong>Seat:</strong> <%= booking.seat_class %> / <%= booking.seat_no %></p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="/ticket/<%= booking.id %>.pdf" target="_blank">Download Ticket PDF</a>
+    <a class="btn outline" href="/my-bookings">My Bookings</a>
+  </div>
+<%- include('partials_footer') %>

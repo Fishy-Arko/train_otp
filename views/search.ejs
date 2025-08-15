@@ -1,0 +1,40 @@
+<%- include('partials_header', { title }) %>
+  <h1>Search Trains</h1>
+  <form method="get" action="/search/results" class="card">
+    <div class="row">
+      <div>
+        <label>From</label>
+        <input type="text" name="origin" value="<%= (query && query.origin) || '' %>" placeholder="Kolkata"/>
+      </div>
+      <div>
+        <label>To</label>
+        <input type="text" name="destination" value="<%= (query && query.destination) || '' %>" placeholder="New Delhi"/>
+      </div>
+      <div>
+        <label>Date</label>
+        <input type="date" name="date" value="<%= (query && query.date) || '' %>"/>
+      </div>
+    </div>
+    <button type="submit">Search</button>
+  </form>
+
+  <% if (results && results.length > 0) { %>
+    <h2>Results</h2>
+    <div class="list">
+      <% results.forEach(t => { %>
+        <div class="card row between">
+          <div>
+            <div><strong><%= t.number %> — <%= t.name %></strong></div>
+            <div><%= t.origin %> → <%= t.destination %></div>
+            <div>Dep: <%= t.departure_time %> • Arr: <%= t.arrival_time %></div>
+          </div>
+          <div class="actions">
+            <a href="/book/<%= t.id %>" class="btn">Book</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else if (results) { %>
+    <p>No trains found for that route.</p>
+  <% } %>
+<%- include('partials_footer') %>

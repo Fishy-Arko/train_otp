@@ -1,0 +1,8 @@
+<%- include('partials_header', { title }) %>
+  <h1>Login</h1>
+  <form method="post" action="/send-otp" class="card">
+    <label>Email</label>
+    <input type="email" name="email" placeholder="you@example.com" required/>
+    <button type="submit">Send OTP</button>
+  </form>
+<%- include('partials_footer') %>

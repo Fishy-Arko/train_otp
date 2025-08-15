@@ -1,0 +1,14 @@
+<%- include('partials_header', { title, email }) %>
+  <h1>Welcome</h1>
+  <p>You are logged in as <strong><%= email %></strong>.</p>
+  <div class="grid">
+    <a class="card link" href="/search">
+      <h3>Search & Book</h3>
+      <p>Find trains and make a booking.</p>
+    </a>
+    <a class="card link" href="/my-bookings">
+      <h3>My Bookings</h3>
+      <p>View your bookings and download tickets.</p>
+    </a>
+  </div>
+<%- include('partials_footer') %>

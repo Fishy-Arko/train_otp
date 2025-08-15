@@ -1,0 +1,25 @@
+<%- include('partials_header', { title }) %>
+  <h1>My Bookings</h1>
+  <% if (bookings.length === 0) { %>
+    <p>No bookings yet.</p>
+  <% } %>
+  <div class="list">
+  <% bookings.forEach(b => { %>
+    <div class="card row between">
+      <div>
+        <div><strong><%= b.number %> — <%= b.name %></strong></div>
+        <div><%= b.origin %> → <%= b.destination %></div>
+        <div>Date: <%= b.travel_date %> | Seat: <%= b.seat_class %> <%= b.seat_no %></div>
+        <div>Status: <%= b.payment_status %></div>
+      </div>
+      <div class="actions">
+        <% if (b.payment_status === "PAID") { %>
+          <a class="btn" href="/ticket/<%= b.id %>.pdf" target="_blank">Ticket PDF</a>
+        <% } else { %>
+          <a class="btn" href="/payment?bookingId=<%= b.id %>">Pay</a>
+        <% } %>
+      </div>
+    </div>
+  <% }) %>
+  </div>
+<%- include('partials_footer') %>

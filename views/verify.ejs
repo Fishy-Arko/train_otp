@@ -1,0 +1,12 @@
+<%- include('partials_header', { title: 'Verify OTP' }) %>
+  <h1>Verify OTP</h1>
+  <% if (typeof message !== 'undefined' && message) { %>
+    <div class="alert"><%= message %></div>
+  <% } %>
+  <form method="post" action="/verify-otp" class="card">
+    <input type="hidden" name="email" value="<%= email %>"/>
+    <label>Enter 6-digit OTP sent to <strong><%= email %></strong></label>
+    <input type="text" name="code" pattern="\d{6}" placeholder="123456" required/>
+    <button type="submit">Verify</button>
+  </form>
+<%- include('partials_footer') %>

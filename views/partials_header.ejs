@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title><%= title %> • Train Demo</title>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="brand">🚆 Train Demo</a>
+  <nav>
+    <% if (typeof email !== "undefined" || (locals && locals.email)) { %>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/search">Search</a>
+      <a href="/my-bookings">My Bookings</a>
+      <a href="/logout">Logout</a>
+    <% } %>
+  </nav>
+</header>
+<main class="container">
